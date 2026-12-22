@@ -1,10 +1,10 @@
-# Thunderbird for Legacy Windows (Windows Vista / 7 / 8 / 8.1)
+# Thunderbird for Legacy Windows (Windows XP / Server 2003 / Vista / 7 / 8 / 8.1)
 
-Mozilla Thunderbird officially dropped support for Windows Vista after version 52.9.0 ESR, and for Windows 7 / 8 / 8.1 after version 115.18.0 ESR. Unlike Firefox, Thunderbird did not receive official extended ESR support for legacy platforms.
+Mozilla Thunderbird officially dropped support for Windows XP and Server 2003 after version 52.9.1 ESR, for Windows Vista after version 52.9.1 ESR, and for Windows 7 / 8 / 8.1 after version 115.18.0 ESR. Unlike Firefox, Thunderbird did not receive official extended ESR support for legacy platforms.
 
-This project backports modern and intermediate milestone versions of **Mozilla Thunderbird (78 ESR, 88 Beta, 89 Nightly Proton UI, 90 Beta, 91 Nightly, 116 Beta, 117 Nightly, 128+ ESR, 132 Release, 133+ Daily Nebula UI, 140+ ESR Eclipse UI, and 153+ ESR Meadow UI)** to legacy Windows operating systems (NT 6.0 through NT 6.3) without requiring an Extended Kernel.
+This project backports modern and intermediate milestone versions of **Mozilla Thunderbird (78 ESR, 88 Beta, 89 Nightly Proton UI, 90 Beta, 91 Nightly, 116 Beta, 117 Nightly, 128+ ESR, 132 Release, 133+ Daily Nebula UI, 140+ ESR Eclipse UI, and 153+ ESR Meadow UI)** to legacy Windows operating systems (NT 5.1 through NT 6.3) without requiring an Extended Kernel (including One-Core-API).
 
-![Thunderbird 153.7.0 on Windows Vista](https://github.com/Rivelka/Thunderbird-for-Legacy-Windows/blob/main/Thunderbird%20153.7.0%20-%20Windows%20Vista%20v2a%20-%20CENSORED.png)
+![Thunderbird 153.7.0 on Windows XP SP2](https://github.com/Rivelka/Thunderbird-for-Legacy-Windows/blob/main/Thunderbird%20153.7.0%20-%20Windows%20XP%20SP2%20v1%20CENSORED.png)
 
 ---
 
@@ -16,19 +16,22 @@ This project backports modern and intermediate milestone versions of **Mozilla T
 | **Windows 8** (NT 6.2) | x64 / x86 | **153.7.0 ESR (x64 / x86)**, **140.17.0 ESR (x86)**, 133.0a1, 132.0.1, 128.14.0 ESR, 117.0a1, 116.0b7, 91.0a1, 90.0b3, 89.0a1, 88.0b3, 78.14.0 | ✅ Fully Supported |
 | **Windows 7 SP1** (NT 6.1) | x64 / x86 | **153.7.0 ESR (x64 / x86)**, **140.17.0 ESR (x86)**, **128.14.0 ESR (x64 / x86)**, 117.0a1, 116.0b7, 78.14.0 | ✅ Supported (v78 / v116 / v117 / **v128 ESR** / **v140 x86** / **v153 ESR**) |
 | **Windows Vista SP2** (NT 6.0) | x64 / x86 | **153.7.0 ESR (x64 / x86)**, **140.17.0 ESR (x86)**, **128.14.0 ESR (x64 / x86)**, **89.0a1 (2021-03-29)**, **88.0b3**, **78.14.0**<br>*(90.0b3, 91.0a1 & 89.0a1 2021-04-07: executable with font glitch)* | ✅ Supported (Working Fonts: v78 / v88 / v89 / **v128 ESR** / **v140 x86** / **v153 ESR**)<br>⚠️ Experimental (Broken Font: v90 / v91) |
+| **Windows Server 2003 SP1 / SP2** (NT 5.2) | x86 | **153.7.0 ESR (x86 - v2)** | ✅ Supported (**v153 x86**) |
+| **Windows XP Professional x64 SP2** (NT 5.2) | x86 (WOW64) | **153.7.0 ESR (x86 - v2)** | ✅ Supported (**v153 x86**) |
+| **Windows XP SP2 / SP3** (NT 5.1) | x86 | **153.7.0 ESR (x86 - v2)** | ✅ Supported (**v153 x86**) |
 
 ---
 
 ## ⚙️ Changes & Modifications
 
-- **Subsystem Version Patching:** PE headers patched from modern Windows versions down to NT 6.0 (Vista), NT 6.1 (Win 7), and NT 6.2 (Win 8).
-- **Multi-Architecture Standalone Builds:** Packages provided in both **32-bit (x86)** and **64-bit (x64)** architectures.
-- **Source-Level Backports & Engine Patches:** Custom-compiled trees (`comm-esr128`, `comm-esr140`, `comm-esr153`) removing hardcoded modern Windows dependencies, resolving post-2021 DirectWrite font rendering glitches, and adapting the Gecko runtime directly for Windows Vista SP2 and Windows 7 SP1.
-- **API Redirection & Shims (No Extended Kernel):**
+- **Subsystem Version Patching:** PE headers patched from modern Windows versions down to NT 5.1 (XP), NT 5.2 (Server 2003 / XP x64), NT 6.0 (Vista), NT 6.1 (Win 7), and NT 6.2 (Win 8).
+- **Multi-Architecture Standalone Builds:** Packages provided in both **32-bit (x86)** and **64-bit (x64)** architectures depending on OS and release.
+- **Source-Level Backports & Engine Patches:** Custom-compiled trees (`comm-esr128`, `comm-esr140`, `comm-esr153`) removing hardcoded modern Windows dependencies, resolving post-2021 DirectWrite font rendering glitches, and adapting the Gecko runtime directly for Windows XP SP2/SP3, Windows Server 2003 SP1/SP2, Windows XP x64 SP2, Windows Vista SP2, and Windows 7 SP1.
+- **API Redirection & Shims (No Extended Kernel / No One-Core-API):**
   - Redirected thread affinity calls (`GetThreadGroupAffinity` / `SetThreadGroupAffinity`).
   - Stubbed missing Windows Error Reporting calls (`WerRegisterRuntimeExceptionModule`, `WerUnregisterRuntimeExceptionModule` $\to$ `WerRegisterFile` / `WerUnregisterFile`).
   - Redirected missing kernel, shell, user, and DWM calls (`TryAcquireSRWLockExclusive`, `K32*` functions, `SetGestureConfig`, `DwmInvalidateIconicBitmaps`, etc.).
-- **Proton, Nebula, Eclipse & Meadow UI Implementations:** Modern interface backports (up to Thunderbird 153 ESR Meadow UI on Vista/7/8/8.1) running smoothly on legacy Windows desktop compositors.
+- **Proton, Nebula, Eclipse & Meadow UI Implementations:** Modern interface backports (up to Thunderbird 153 ESR Meadow UI on XP/Server 2003/Vista/7/8/8.1) running smoothly on legacy Windows desktop compositors.
 - **Auto-Update Lock:** Enterprise distribution policies (`distribution/policies.json`) bundled by default to prevent binaries from being overwritten by Mozilla update servers.
 - **Language Availability:** Packages available in Polish (`pl-PL`) and English (`en-US`) depending on branch release.
 
@@ -36,6 +39,11 @@ This project backports modern and intermediate milestone versions of **Mozilla T
 
 ## 🛟 Releases
 
+- **[Thunderbird 153.7.0 v2 (Windows XP SP2/SP3, XP x64 SP2 & Server 2003 SP1/SP2 - 32-bit)](https://github.com/Rivelka/Thunderbird-for-Legacy-Windows/releases/tag/153.7.0-v2)** — *December 22, 2026*  
+  Added standalone **32-bit (x86)** release of **Thunderbird 153.7.0 ESR (Meadow UI)** natively backported to **Windows XP SP2 / SP3 (x86)**, **Windows XP Professional x64 Edition SP2** (via WOW64), and **Windows Server 2003 SP1 / SP2 (x86)** via source code modifications:
+  - Built directly from modified `comm-esr153` sources without requiring One-Core-API or any other Extended Kernel (101 major versions ahead of the last official Windows XP / Server 2003 release, 52.9.1 ESR).
+  - Fully working text and UI font rendering, Meadow UI, dark mode, Today Pane calendar/events, extensions, OAuth2 account login, and complete IMAP/POP3/SMTP mail support.
+  - Available in **Polish (`pl-PL`)** and **English (`en-US`)**.
 - **[Thunderbird 153.7.0 (Windows Vista SP2 & Newer - 32-bit & 64-bit)](https://github.com/Rivelka/Thunderbird-for-Legacy-Windows/releases/tag/153.7.0-v1)** — *November 13, 2026* *(Updated November 17, 2026 with native 64-bit build)*<br>
   Added standalone **32-bit (x86)** and **64-bit (x64)** releases of **Thunderbird 153.7.0 ESR (Meadow UI)** natively backported to **Windows Vista SP2** (and compatible with Windows 7, 8, and 8.1) via source code modifications:
   - Built directly from modified `comm-esr153` sources without requiring an Extended Kernel (101 major versions ahead of the last official Vista release, 52.9.0 ESR).
@@ -109,6 +117,7 @@ This project backports modern and intermediate milestone versions of **Mozilla T
 - [x] Backport Thunderbird 128.14.0 ESR (64-bit) to Windows Vista SP2 via source-level modifications (`comm-esr128`, PL & EN) with working font rendering.
 - [x] Backport Thunderbird 140.17.0 ESR (32-bit, Eclipse UI) to Windows Vista SP2 (and newer) via source-level modifications (`comm-esr140`, PL & EN).
 - [x] Backport Thunderbird 153.7.0 ESR (32-bit & 64-bit, Meadow UI) to Windows Vista SP2 (and newer) via source-level modifications (`comm-esr153`, PL & EN).
+- [x] Backport Thunderbird 153.7.0 ESR (32-bit, Meadow UI) to Windows XP SP2/SP3, Windows XP Professional x64 SP2 (WOW64), and Windows Server 2003 SP1/SP2 via source-level modifications (`comm-esr153`, PL & EN, no One-Core-API).
 - [x] Release of Thunderbird 132.0.1 for Windows 8 / 8.1 (32-bit and 64-bit, PL & EN).
 - [x] Release of Thunderbird Daily 133.0a1 (2024-10-02) for Windows 8 / 8.1 (32-bit and 64-bit, EN).
 - [x] Release of Thunderbird 116.0b7 & 117.0a1 for Windows 7 (32-bit and 64-bit).
@@ -116,7 +125,7 @@ This project backports modern and intermediate milestone versions of **Mozilla T
 - [x] Full release of Thunderbird 88.0b3 for Windows Vista SP2 (32-bit & 64-bit, PL & EN).
 - [x] Functional Proton UI release: Thunderbird 89.0a1 (2021-03-29) for Windows Vista SP2 (32-bit & 64-bit).
 - [x] Bootstrapped execution of Thunderbird 90.0b3 and 91.0a1 on Windows Vista SP2.
-- [ ] Test and evaluate Thunderbird 128, 140 & 153 ESR (32-bit) viability on Windows XP SP3 and Windows Server 2003 SP1.
+- [ ] Test and evaluate Thunderbird 128 & 140 ESR (32-bit) viability on Windows XP SP2/SP3 and Windows Server 2003 SP1/SP2.
 - [ ] Native DWM/Aero frame and classic UI cleanup (`userChrome.css`).
 
 ---
