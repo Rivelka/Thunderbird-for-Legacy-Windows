@@ -17,7 +17,7 @@ This project backports modern and intermediate milestone versions of **Mozilla T
 | **Windows 7 SP1** (NT 6.1) | x64 / x86 | **153.7.0 ESR (x64 / x86)**, **140.17.0 ESR (x86)**, **128.14.0 ESR (x64 / x86)**, 117.0a1, 116.0b7, 78.14.0 | ✅ Supported (v78 / v116 / v117 / **v128 ESR** / **v140 x86** / **v153 ESR**) |
 | **Windows Vista SP2** (NT 6.0) | x64 / x86 | **153.7.0 ESR (x64 / x86)**, **140.17.0 ESR (x86)**, **128.14.0 ESR (x64 / x86)**, **89.0a1 (2021-03-29)**, **88.0b3**, **78.14.0**<br>*(90.0b3, 91.0a1 & 89.0a1 2021-04-07: executable with font glitch)* | ✅ Supported (Working Fonts: v78 / v88 / v89 / **v128 ESR** / **v140 x86** / **v153 ESR**)<br>⚠️ Experimental (Broken Font: v90 / v91) |
 | **Windows Server 2003 SP1 / SP2** (NT 5.2) | x86 | **153.7.0 ESR (x86 - v2)** | ✅ Supported (**v153 x86**) |
-| **Windows XP Professional x64 SP2** (NT 5.2) | x86 (WOW64) | **153.7.0 ESR (x86 - v2)** | ✅ Supported (**v153 x86**) |
+| **Windows XP Professional x64 SP1 / SP2** (NT 5.2) | x86 (WOW64) | **153.7.0 ESR (x86 - v2)** | ✅ Supported (**v153 x86**) |
 | **Windows XP SP2 / SP3** (NT 5.1) | x86 | **153.7.0 ESR (x86 - v2)** | ✅ Supported (**v153 x86**) |
 
 ---
@@ -40,7 +40,7 @@ This project backports modern and intermediate milestone versions of **Mozilla T
 ## 🛟 Releases
 
 - **[Thunderbird 153.7.0 v2 (Windows XP SP2/SP3, XP x64 SP2 & Server 2003 SP1/SP2 - 32-bit)](https://github.com/Rivelka/Thunderbird-for-Legacy-Windows/releases/tag/153.7.0-v2)** — *December 22, 2026*  
-  Added standalone **32-bit (x86)** release of **Thunderbird 153.7.0 ESR (Meadow UI)** natively backported to **Windows XP SP2 / SP3 (x86)**, **Windows XP Professional x64 Edition SP2** (via WOW64), and **Windows Server 2003 SP1 / SP2 (x86)** via source code modifications:
+  Added standalone **32-bit (x86)** release of **Thunderbird 153.7.0 ESR (Meadow UI)** natively backported to **Windows XP SP2 / SP3 (x86)**, **Windows XP Professional x64 Edition SP1 / SP2** (via WOW64), and **Windows Server 2003 SP1 / SP2 (x86)** via source code modifications:
   - Built directly from modified `comm-esr153` sources without requiring One-Core-API or any other Extended Kernel (101 major versions ahead of the last official Windows XP / Server 2003 release, 52.9.1 ESR).
   - Fully working text and UI font rendering, Meadow UI, dark mode, Today Pane calendar/events, extensions, OAuth2 account login, and complete IMAP/POP3/SMTP mail support.
   - Available in **Polish (`pl-PL`)** and **English (`en-US`)**.
